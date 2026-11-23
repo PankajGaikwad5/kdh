@@ -1,22 +1,31 @@
 import { products } from '@/app/components/altproducts';
 import AltProductDetailsClient from '@/app/components/pageComp/AltProductDetailsClient';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import {
+  findProductBySlug,
   getProductId,
+  getProductPath,
   getProductSeo,
   getProductJsonLd,
+  getProductUrlSlug,
   getProductUrl,
   SITE_URL,
 } from '@/lib/seo';
 
-const findProduct = (id) => products.find((p) => getProductId(p) === id);
+const findProduct = (params) => findProductBySlug(products, decodeURIComponent(params.slug));
+
+// Old URLs used the product id (/productdetails/<id>)
+const findLegacyProduct = (params) => {
+  const id = decodeURIComponent(params.slug);
+  return products.find((p) => getProductId(p) === id);
+};
 
 export function generateStaticParams() {
-  return products.map((p) => ({ id: getProductId(p) }));
+  return products.map((p) => ({ slug: getProductUrlSlug(p) }));
 }
 
 export async function generateMetadata({ params }) {
-  const product = findProduct(params.id);
+  const product = findProduct(params);
 
   if (!product) return {};
 
@@ -64,9 +73,13 @@ export async function generateMetadata({ params }) {
 }
 
 export default function AltProductDetailsPage({ params }) {
-  const product = findProduct(params.id);
+  const product = findProduct(params);
 
-  if (!product) notFound();
+  if (!product) {
+    const legacy = findLegacyProduct(params);
+    if (legacy) permanentRedirect(getProductPath(legacy));
+    notFound();
+  }
 
   return (
     <>

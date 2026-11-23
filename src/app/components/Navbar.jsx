@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ChevronRight, Instagram, Search, X, ShoppingBag } from 'lucide-react';
 import { FaWhatsapp, FaLinkedin, FaYoutube } from 'react-icons/fa';
 import Link from 'next/link';
+import { getProductPath } from '@/lib/seo';
 import { products } from './products'; // adjust path if needed
 import { categoryList } from '@/app/utils/categories';
 import { useCart } from '@/app/context/CartContext';
@@ -228,7 +229,7 @@ const Navbar = ({ isBgBlack, arrow, escape, home }) => {
                 {results.map((item) => (
                   <li key={item._id.$oid}>
                     <Link
-                      href={`/productdetails/${item._id.$oid}`}
+                      href={getProductPath(item)}
                       className='group flex items-center gap-4 p-3 rounded-lg transition-all hover:bg-white'
                       onClick={() => setShowSearch(false)}
                     >

@@ -1,3 +1,5 @@
+import { legacyProductRedirects } from './src/lib/legacyRedirects.mjs';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -27,6 +29,16 @@ const nextConfig = {
   },
   compress: true,
   poweredByHeader: false,
+  // Old product-ID URLs (printed QR codes, Google-indexed links) -> current slug URLs.
+  // Handled by the router before rendering, so every hit is a real 308 with a Location
+  // header. Regenerate the map with: node scripts/gen-legacy-redirects.mjs
+  async redirects() {
+    return legacyProductRedirects.map(([id, slug]) => ({
+      source: `/productdetails/${id}`,
+      destination: `/productdetails/${slug}`,
+      permanent: true,
+    }));
+  },
   async headers() {
     return [
       {

@@ -1,6 +1,6 @@
 import { products } from './components/products';
 import { categoryList } from './utils/categories';
-import { categorySlug, getProductId } from '@/lib/seo';
+import { categorySlug, getProductPath } from '@/lib/seo';
 
 export default function sitemap() {
   const baseUrl = 'https://karandesaihome.com';
@@ -20,7 +20,7 @@ export default function sitemap() {
   }));
 
   const productPages = products.map((p) => ({
-    url: `${baseUrl}/productdetails/${getProductId(p)}`,
+    url: `${baseUrl}${getProductPath(p)}`,
     lastModified: new Date(),
     changeFrequency: 'weekly',
     priority: 0.9,

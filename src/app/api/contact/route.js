@@ -111,8 +111,9 @@ export async function POST(req) {
   const emailPass = (process.env.PASS || '').replace(/['"]/g, '').replace(/\s+/g, '').trim();
   const recipient1 = (process.env.REMAIL || '').replace(/['"]/g, '').trim();
   const recipient2 = (process.env.SECONDEMAIL || '').replace(/['"]/g, '').trim();
+  const recipient3 = (process.env.THIRDEMAIL || '').replace(/['"]/g, '').trim();
 
-  const recipients = [recipient1, recipient2].filter(Boolean).join(', ');
+  const recipients = [recipient1, recipient2, recipient3].filter(Boolean).join(', ');
 
   const transporter = nodemailer.createTransport({
     host: 'smtp.gmail.com',

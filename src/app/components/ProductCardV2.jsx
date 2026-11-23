@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { getProductPath } from '@/lib/seo';
 import { formatTitle } from '@/lib/utils';
 import { HoverBorderGradient } from '@/components/ui/hover-border-gradient';
 
@@ -145,7 +146,7 @@ const ProductCardV2 = ({ product, index }) => {
 
   return (
     <Link
-      href={`/productdetails/${product._id.$oid}`}
+      href={getProductPath(product)}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className={`relative flex flex-col justify-between h-[280px] md:h-[450px] lg:h-[500px] p-4 md:p-8 md:py-6 group cursor-pointer ${bgColor} transition-colors duration-500 hover:bg-gray-300 dark:hover:bg-[#222] overflow-hidden`}

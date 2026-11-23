@@ -1,6 +1,11 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 
+const catalogueRecipients = [process.env.REMAIL, process.env.SECONDEMAIL, process.env.THIRDEMAIL]
+  .map((e) => (e || '').replace(/['"]/g, '').trim())
+  .filter(Boolean)
+  .join(', ');
+
 export async function POST(req) {
   const { values, group } = await req.json();
   const { name, email, phone } = values;
@@ -15,7 +20,7 @@ export async function POST(req) {
 
   const mailOptions = {
     from: `Karan Desai Home Catalogue <${process.env.EMAIL}>`,
-    to: `${process.env.REMAIL}, ${process.env.SECONDEMAIL}`,
+    to: catalogueRecipients,
     subject: `Catalogue Download Request - ${group}`,
     text: `Catalogue Download Request:
 Name: ${name}

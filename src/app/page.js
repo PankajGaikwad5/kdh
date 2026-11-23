@@ -20,6 +20,7 @@ const FloatingImagesScene = dynamic(
 
 import AltProductDetailsClient from './components/pageComp/AltProductDetailsClient';
 import { products } from './components/altproducts';
+import { getProductPath } from '@/lib/seo';
 
 const page = () => {
   const [dimensions, setDimensions] = useState({ width: 200, height: 200 });
@@ -96,7 +97,7 @@ const page = () => {
       return id === productId;
     });
     if (p) {
-      window.history.pushState(null, '', href);
+      window.history.pushState(null, '', getProductPath(p));
       setSelectedProduct(p);
     }
   };

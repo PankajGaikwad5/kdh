@@ -1,5 +1,5 @@
-import { getCollectionName, collectionTitlesMap } from '@/lib/utils';
-import { categoryList, deriveCategory } from '@/app/utils/categories';
+import { getCollectionName, collectionTitlesMap, formatTitle } from './utils.js';
+import { categoryList, deriveCategory } from '../app/utils/categories.js';
 
 export const SITE_URL = 'https://karandesaihome.com';
 export const BRAND = 'Karan Desai Home';
@@ -99,8 +99,43 @@ function truncate(str, max) {
   return str.slice(0, max - 1).replace(/\s+\S*$/, '') + '…';
 }
 
+function slugify(str = '') {
+  return str
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9.]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+// "Monster 3.0 | Dimensions" -> "monster-3.0"
+export function getCollectionSlug(product) {
+  return slugify(getCollectionName(product).split(' | ')[0]) || 'kdh';
+}
+
+// Title without its collection prefix: "Matilda 2026 Center Table" -> "center-table"
+export function getProductSlug(product) {
+  return slugify(formatTitle(product.title)) || slugify(product.title);
+}
+
+// e.g. matilda-2026-center-table ("monsformer-monsformer" collapses to "monsformer")
+export function getProductUrlSlug(product) {
+  const collection = getCollectionSlug(product);
+  const name = getProductSlug(product);
+  return name === collection ? collection : `${collection}-${name}`;
+}
+
+// e.g. /productdetails/matilda-2026-center-table
+export function getProductPath(product) {
+  return `/productdetails/${getProductUrlSlug(product)}`;
+}
+
 export function getProductUrl(product) {
-  return `${SITE_URL}/productdetails/${getProductId(product)}`;
+  return `${SITE_URL}${getProductPath(product)}`;
+}
+
+export function findProductBySlug(products, slug) {
+  return products.find((p) => getProductUrlSlug(p) === slug);
 }
 
 // Prefixes the collection when the title doesn't already carry it ("Dining Table" -> "Jina Shilp Dining Table")
