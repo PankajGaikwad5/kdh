@@ -312,7 +312,10 @@ body {
 .light .text-white {
   color: #000000 !important;
 }
-.light .bg-black, .light .bg-black\/90, .light .bg-black\/80 {
+/* Repaint hardcoded-dark SURFACES in light theme, but leave buttons/links alone: a black
+   button is a deliberate accent and must keep its dark background, otherwise the white
+   text it carries lands on a near-white background and disappears. */
+.light .bg-black:not(button):not(a), .light .bg-black\/90:not(button):not(a), .light .bg-black\/80:not(button):not(a) {
   background-color: #f8f9fa !important;
 }
 .light .bg-\[\#232424\] {
@@ -348,9 +351,11 @@ body {
   color: #ffffff !important;
 }
 
-/* Form submission buttons with solid black background in light theme */
-.light form button[type="submit"].bg-black,
-.light form button[type="submit"].bg-black * {
+/* Any deliberately black button/link keeps white text in light theme, so the blanket
+   ".light .text-white -> black" rule above cannot blank out its label. */
+.light button.bg-black, .light button.bg-black *,
+.light a.bg-black, .light a.bg-black *,
+.light [role="button"].bg-black, .light [role="button"].bg-black * {
   color: #ffffff !important;
 }
 

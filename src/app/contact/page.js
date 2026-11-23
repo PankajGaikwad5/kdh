@@ -229,7 +229,7 @@ const page = () => {
                           <FormLabel>Name</FormLabel>
                           <FormControl>
                             <Input
-                              className='text-black border border-zinc-400'
+                              className='bg-background text-foreground border border-zinc-400 dark:border-zinc-600'
                               placeholder='Enter your name'
                               {...field}
                             />
@@ -246,7 +246,7 @@ const page = () => {
                           <FormLabel>Email</FormLabel>
                           <FormControl>
                             <Input
-                              className='text-black border border-zinc-400'
+                              className='bg-background text-foreground border border-zinc-400 dark:border-zinc-600'
                               placeholder='Enter your email'
                               {...field}
                             />
@@ -263,7 +263,7 @@ const page = () => {
                           <FormLabel>Contact No.</FormLabel>
                           <FormControl>
                             <Input
-                              className='text-black border border-zinc-400'
+                              className='bg-background text-foreground border border-zinc-400 dark:border-zinc-600'
                               placeholder='Enter No.'
                               {...field}
                               type='number'
@@ -282,7 +282,7 @@ const page = () => {
                           <FormControl>
                             <Textarea
                               placeholder='Enter your message'
-                              className='input textarea text-black border border-zinc-400'
+                              className='input textarea bg-background text-foreground border border-zinc-400 dark:border-zinc-600'
                               rows={5}
                               {...field}
                             />

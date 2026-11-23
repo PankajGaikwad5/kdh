@@ -184,7 +184,7 @@ const Navbar = ({ isBgBlack, arrow, escape, home }) => {
             onClick={(e) => e.stopPropagation()} // prevent closing when clicking inside box
           >
             {/* Search input */}
-            <div className='flex items-center border rounded-full px-3 py-2 border-white bg-transparent'>
+            <div className='flex items-center border rounded-full px-3 py-2 border-black/20 dark:border-white bg-transparent'>
               <Search className='text-white mr-2' size={18} />
               <input
                 type='text'
@@ -197,7 +197,7 @@ const Navbar = ({ isBgBlack, arrow, escape, home }) => {
                     router.push(`/search?q=${encodeURIComponent(query)}`);
                   }
                 }}
-                className='flex-1 outline-none bg-transparent text-white placeholder-white/50'
+                className='flex-1 outline-none bg-transparent text-white placeholder:text-black/40 dark:placeholder:text-white/50'
                 autoFocus
               />
               {query && (
@@ -230,7 +230,7 @@ const Navbar = ({ isBgBlack, arrow, escape, home }) => {
                   <li key={item._id.$oid}>
                     <Link
                       href={getProductPath(item)}
-                      className='group flex items-center gap-4 p-3 rounded-lg transition-all hover:bg-white'
+                      className='group flex items-center gap-4 p-3 rounded-lg transition-all hover:bg-black/5 dark:hover:bg-white'
                       onClick={() => setShowSearch(false)}
                     >
                       <Image
@@ -240,7 +240,7 @@ const Navbar = ({ isBgBlack, arrow, escape, home }) => {
                         height={100}
                         className='w-32 h-32 object-cover'
                       />
-                      <span className='font-medium transition-colors text-white group-hover:text-black'>
+                      <span className='font-medium transition-colors text-foreground dark:group-hover:text-black'>
                         {item.title}
                       </span>
                     </Link>

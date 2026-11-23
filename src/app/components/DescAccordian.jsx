@@ -192,7 +192,7 @@ const DescAccordian = ({ scrollPosition, desc, title, dimensions, pdf }) => {
                         <FormLabel>Name</FormLabel>
                         <FormControl>
                           <Input
-                            className='bg-black text-white placeholder:text-white'
+                            className='bg-black text-white placeholder:text-zinc-500'
                             placeholder='Enter your name'
                             {...field}
                           />
@@ -209,7 +209,7 @@ const DescAccordian = ({ scrollPosition, desc, title, dimensions, pdf }) => {
                         <FormLabel>Email</FormLabel>
                         <FormControl>
                           <Input
-                            className='bg-black text-white placeholder:text-white'
+                            className='bg-black text-white placeholder:text-zinc-500'
                             placeholder='Enter your email'
                             {...field}
                           />
@@ -226,7 +226,7 @@ const DescAccordian = ({ scrollPosition, desc, title, dimensions, pdf }) => {
                         <FormLabel>Product Name</FormLabel>
                         <FormControl>
                           <Input
-                            className='bg-black text-white placeholder:text-white'
+                            className='bg-black text-white placeholder:text-zinc-500'
                             placeholder='Please specify the product name'
                             {...field}
                           />
@@ -244,7 +244,7 @@ const DescAccordian = ({ scrollPosition, desc, title, dimensions, pdf }) => {
                         <FormControl>
                           <Textarea
                             placeholder='Enter your message'
-                            className='input textarea bg-black text-white placeholder:text-white'
+                            className='input textarea bg-black text-white placeholder:text-zinc-500'
                             rows={5}
                             {...field}
                           />
