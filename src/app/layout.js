@@ -153,6 +153,11 @@ export const metadata = {
     'exclusive decor India',
     'Karan Desai Home India',
   ],
+  verification: {
+    other: {
+      'p:domain_verify': 'eb4d6416db46f8811c794146afe79db0',
+    },
+  },
 };
 
 export default function RootLayout({ children }) {
