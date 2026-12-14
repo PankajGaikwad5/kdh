@@ -11,6 +11,7 @@ import { HoverBorderGradient } from '@/components/ui/hover-border-gradient';
 import { deriveCategory } from '@/app/utils/categories';
 import { formatTitle } from '@/lib/utils';
 import { getProductPath } from '@/lib/seo';
+import { ROOM_TYPES, TYPE_PAGES, getTypePath } from '@/lib/typePageDefs';
 const ProductCardV2 = ({ product, index }) => {
   const [isHovered, setIsHovered] = useState(false);
 
@@ -292,6 +293,14 @@ const CategoryProductsPage = () => {
 
   const displayCategory = decodeURIComponent(category).replace(/-/g, ' ');
 
+  // Links through to the product-type landing pages, so 'living room' also feeds 'side tables'
+  const roomKey = Object.keys(ROOM_TYPES).find(
+    (k) => k.toLowerCase() === displayCategory.toLowerCase()
+  );
+  const typeLinks = (ROOM_TYPES[roomKey] || [])
+    .map((slug) => TYPE_PAGES.find((t) => t.slug === slug))
+    .filter(Boolean);
+
   return (
     <div
       ref={pageRef}
@@ -306,6 +315,23 @@ const CategoryProductsPage = () => {
             <h1 className={`gsap-reveal text-2xl md:text-4xl font-medium pb-6 border-b uppercase w-full md:max-w-3xl tracking-widest text-gray-900 border-gray-200 dark:text-gray-200 dark:border-gray-800`}>
               {displayCategory}
             </h1>
+
+            {typeLinks.length > 0 && (
+              <nav
+                aria-label='Shop by product type'
+                className='gsap-reveal mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 max-w-3xl'
+              >
+                {typeLinks.map((t) => (
+                  <Link
+                    key={t.slug}
+                    href={getTypePath(t)}
+                    className='text-[10px] md:text-xs uppercase tracking-widest text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors'
+                  >
+                    {t.label}
+                  </Link>
+                ))}
+              </nav>
+            )}
           </div>
 
           <div className='flex justify-center items-center mt-12 w-full'>

@@ -1,6 +1,7 @@
 'use client';
 import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/app/components/ui/button';
 import { X, ChevronLeft, ChevronRight, Grid3X3 } from 'lucide-react';
@@ -62,7 +63,7 @@ const normalizeKey = (str) => {
 // ThumbnailGrid Component (keeping original external component structure)
 // This should be in a separate ThumbnailGrid.tsx file
 
-export default function ProductDetailsClient({ product, onClose }) {
+export default function ProductDetailsClient({ product, onClose, relatedType }) {
   const router = useRouter();
   const { addToCart, removeFromCart, isInCart } = useCart();
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -659,6 +660,34 @@ export default function ProductDetailsClient({ product, onClose }) {
                 <div className="gsap-reveal flex gap-4 border-b border-gray-200 dark:border-white/20 pb-4">
                   <div className="w-24 md:w-32 shrink-0 text-gray-500 dark:text-gray-400 uppercase tracking-widest text-xs ">Category</div>
                   <div className="flex-1 font-thin text-black dark:text-white text-xs">{product.category}</div>
+                </div>
+              )}
+
+              {/* Internal links out to the product-type landing page and its siblings */}
+              {relatedType && (
+                <div className="gsap-reveal flex gap-4 border-b border-gray-200 dark:border-white/20 pb-4">
+                  <div className="w-24 md:w-32 shrink-0 text-gray-500 dark:text-gray-400 uppercase tracking-widest text-xs ">Explore</div>
+                  <div className="flex-1 flex flex-col gap-2 text-xs">
+                    <Link
+                      href={relatedType.href}
+                      className="font-thin text-black dark:text-white underline underline-offset-4 decoration-gray-300 dark:decoration-white/30 hover:decoration-black dark:hover:decoration-white transition-colors"
+                    >
+                      All {relatedType.label.toLowerCase()}
+                    </Link>
+                    {relatedType.siblings.length > 0 && (
+                      <div className="flex flex-wrap gap-x-4 gap-y-1 text-gray-500 dark:text-gray-400 font-thin">
+                        {relatedType.siblings.map((s) => (
+                          <Link
+                            key={s.href}
+                            href={s.href}
+                            className="hover:text-black dark:hover:text-white transition-colors"
+                          >
+                            {s.name}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 </div>
               )}
 

@@ -17,6 +17,7 @@ const primaryItems = [
   { name: 'home', path: '' },
   { name: 'about', path: 'about' },
   { name: 'collections', path: 'collections' },
+  { name: 'furniture', path: 'furniture' },
   { name: 'categories', isDropdown: true },
   { name: 'mandirs', path: 'mandirs' },
   { name: 'collaborations', path: 'collaborations' },

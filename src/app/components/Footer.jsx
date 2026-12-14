@@ -7,7 +7,8 @@ import Link from 'next/link';
 const navLinks = [
   { label: 'About', href: '/about' },
   { label: 'Collections', href: '/collections' },
-  { label: 'Mandirs', href: 'mandirs' },
+  { label: 'Furniture', href: '/furniture' },
+  { label: 'Mandirs', href: '/mandirs' },
   // { label: 'Catalogue', href: '/catalogue' },
   { label: 'Collaborations', href: '/collaborations' },
   { label: 'Contact us', href: '/contact' },

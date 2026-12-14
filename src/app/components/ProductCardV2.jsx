@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { getProductPath } from '@/lib/seo';
+import { getProductPath, getProductType, getProductName } from '@/lib/seo';
 import { formatTitle } from '@/lib/utils';
 import { HoverBorderGradient } from '@/components/ui/hover-border-gradient';
 
@@ -32,6 +32,10 @@ const ProductCardV2 = ({ product, index }) => {
   const primaryImage = product.images?.[0]?.filePath || '';
   const title = formatTitle(product.title) || '';
   const collectionName = product.group?.replace('_', ' ') || '';
+  // Descriptive alt text: image search is a real entry point for generic queries like 'marble side table'
+  const altText = `${getProductName(product)} – luxury designer ${getProductType(product).toLowerCase()}${
+    product.material ? ` in ${product.material.toLowerCase()}` : ''
+  } by Karan Desai Home`;
 
   // Custom Hover Image logic
   let hoverImageIndex = 1; // default 2nd image
@@ -158,13 +162,13 @@ const ProductCardV2 = ({ product, index }) => {
             primaryImage.includes('http') ? (
               <img
                 src={primaryImage}
-                alt={title}
+                alt={altText}
                 className='object-contain w-full h-full absolute inset-0 '
               />
             ) : (
               <Image
                 src={primaryImage}
-                alt={title}
+                alt={altText}
                 fill
                 className='object-contain '
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
@@ -193,13 +197,13 @@ const ProductCardV2 = ({ product, index }) => {
           hoverImage.includes('http') ? (
             <img
               src={hoverImage}
-              alt={`${title} hover`}
+              alt={`${altText} – detail view`}
               className='absolute inset-0 w-full h-full object-cover z-0 transform transition-transform duration-1000 scale-100 group-hover:scale-105'
             />
           ) : (
             <Image
               src={hoverImage}
-              alt={`${title} hover`}
+              alt={`${altText} – detail view`}
               fill
               className='absolute inset-0 object-cover z-0 transform transition-transform duration-1000 scale-100 group-hover:scale-105'
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"

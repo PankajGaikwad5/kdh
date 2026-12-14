@@ -10,7 +10,13 @@ import {
   getProductUrlSlug,
   getProductUrl,
   SITE_URL,
+  getProductName,
 } from '@/lib/seo';
+import {
+  getTypePageForProduct,
+  getTypePath,
+  getTypeProducts,
+} from '@/lib/productTypes';
 
 const findProduct = (params) => findProductBySlug(products, decodeURIComponent(params.slug));
 
@@ -81,13 +87,27 @@ export default function AltProductDetailsPage({ params }) {
     notFound();
   }
 
+  // Links out to the product-type landing page ('/furniture/side-tables') and its other pieces,
+  // so a single product page feeds the page that targets the generic search.
+  const typePage = getTypePageForProduct(product);
+  const relatedType = typePage
+    ? {
+        label: typePage.label,
+        href: getTypePath(typePage),
+        siblings: getTypeProducts(typePage)
+          .filter((p) => getProductUrlSlug(p) !== getProductUrlSlug(product))
+          .slice(0, 4)
+          .map((p) => ({ name: getProductName(p), href: getProductPath(p) })),
+      }
+    : null;
+
   return (
     <>
       <script
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(getProductJsonLd(product)) }}
       />
-      <AltProductDetailsClient product={product} />
+      <AltProductDetailsClient product={product} relatedType={relatedType} />
     </>
   );
 }

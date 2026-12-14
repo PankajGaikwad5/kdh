@@ -1,6 +1,7 @@
 import { products } from './components/products';
 import { categoryList } from './utils/categories';
 import { categorySlug, getProductPath } from '@/lib/seo';
+import { getPublishedTypePages, getTypePath } from '@/lib/productTypes';
 
 export default function sitemap() {
   const baseUrl = 'https://karandesaihome.com';
@@ -10,6 +11,13 @@ export default function sitemap() {
     lastModified: new Date(),
     changeFrequency: 'weekly',
     priority: 0.8,
+  }));
+
+  const typePages = getPublishedTypePages().map((t) => ({
+    url: `${baseUrl}${getTypePath(t)}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly',
+    priority: 0.9,
   }));
 
   const collectionPages = [...new Set(products.map((p) => p.group).filter(Boolean))].map((group) => ({
@@ -87,6 +95,13 @@ export default function sitemap() {
       changeFrequency: 'weekly',
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/furniture`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    ...typePages,
     ...categoryPages,
     ...collectionPages,
     ...productPages,
